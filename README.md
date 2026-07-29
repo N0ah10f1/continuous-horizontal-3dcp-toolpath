@@ -7,8 +7,8 @@ This repository contains Python code for generating toolpaths and G-code for con
 ```text
 pipe/
 ├── function.py       # Common geometry, spline, discretization, and G-code functions
-├── pipe_20.py        # Generate the 20-degree configuration
-├── pipe_25.py        # Generate the 25-degree configuration
+├── pipe_20.py        # Generate P_20 G-code
+├── pipe_25.py        # Generate P_25 G-code
 ├── requirements.txt   # Python dependencies
 └── README.md
 ```
@@ -48,5 +48,5 @@ The geometric coordinates and distances are expressed in millimetres unless othe
 
 ## Method overview
 
-The code projects the shell geometry according to the inclination angle, fits a quadratic spline through three-dimensional control points, discretizes the spline using approximate arc length, and generates layer-wise G-code toolpaths.
+The code projects the pipe-shell geometry according to the inclination angle, fits a quadratic spline to the curved shell segment using three-dimensional control points, discretizes that segment using approximate arc length, combines it with the straight segments, replicates the complete toolpath across the prescribed number of layers, and exports the full-pipe G-code for the P_20 and P_25 configurations.
 
